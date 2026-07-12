@@ -5,7 +5,10 @@ app = FastAPI(title="Messenger Agent")
 
 @app.post("/reply")
 async def reply(request: Request):
-    data = await request.json()
+    try:
+        data = await request.json()
+    except:
+        data = {}
     message = data.get("message", "")
     sender_id = data.get("sender_id", "")
     
